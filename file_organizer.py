@@ -3,14 +3,19 @@
 import os
 import shutil
 from datetime import datetime
+import logging
+
+# Configure logging
+logging.basicConfig(level=logging.INFO, format="%(levelname)s: %(message)s")
+
 
 def organize_files(source_dir):
     """Organizes files in the given directory into subfolders based on file type."""
     if not os.path.isdir(source_dir):
-        print(f"Error: Source directory '{source_dir}' does not exist.")
+        logging.error("Source directory '{source_dir}' does not exist.")
         return
 
-    print(f"Starting file organization in: {source_dir}")
+    logging.info(f"Starting file organization in: {source_dir}")
 
     file_types = {
         'Images': ['.jpg', '.jpeg', '.png', '.gif', '.bmp', '.tiff', '.webp'],
@@ -38,13 +43,13 @@ def organize_files(source_dir):
             
             try:
                 shutil.move(os.path.join(source_dir, filename), os.path.join(target_dir, filename))
-                print(f"Moved '{filename}' to '{destination_folder}'")
+                logging.info(f"Moved '{filename}' to '{destination_folder}'")
             except shutil.Error as e:
-                print(f"Could not move '{filename}': {e}")
+                logging.info(f"Could not move '{filename}': {e}")
             except Exception as e:
-                print(f"An unexpected error occurred while moving '{filename}': {e}")
+                logging.info(f"An unexpected error occurred while moving '{filename}': {e}")
 
-    print("File organization complete.")
+    logging.info("File organization complete.")
 
 if __name__ == "__main__":
     # Example usage: Organize files in the current directory

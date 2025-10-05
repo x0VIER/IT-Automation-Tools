@@ -3,6 +3,11 @@
 import os
 import shutil
 import platform
+import logging
+
+# Configure logging
+logging.basicConfig(level=logging.INFO, format="%(levelname)s: %(message)s")
+
 
 def clean_windows_temp():
     """Cleans temporary files on Windows."""
@@ -11,7 +16,7 @@ def clean_windows_temp():
         os.path.join(os.environ.get("WINDIR", ""), "Temp") # System temp
     ]
     
-    print("Cleaning Windows temporary files...")
+    logging.info("Cleaning Windows temporary files...")
     for temp_dir in temp_dirs:
         if os.path.exists(temp_dir):
             for item in os.listdir(temp_dir):
@@ -19,14 +24,14 @@ def clean_windows_temp():
                 try:
                     if os.path.isfile(item_path) or os.path.islink(item_path):
                         os.remove(item_path)
-                        print(f"Removed file: {item_path}")
+                        logging.info(f"Removed file: {item_path}")
                     elif os.path.isdir(item_path):
                         shutil.rmtree(item_path)
-                        print(f"Removed directory: {item_path}")
+                        logging.info(f"Removed directory: {item_path}")
                 except Exception as e:
-                    print(f"Could not remove {item_path}: {e}")
+                    logging.info(f"Could not remove {item_path}: {e}")
         else:
-            print(f"Temporary directory not found: {temp_dir}")
+            logging.info(f"Temporary directory not found: {temp_dir}")
 
 def clean_linux_temp():
     """Cleans temporary files on Linux."""
@@ -35,7 +40,7 @@ def clean_linux_temp():
         "/var/tmp"
     ]
     
-    print("Cleaning Linux temporary files...")
+    logging.info("Cleaning Linux temporary files...")
     for temp_dir in temp_dirs:
         if os.path.exists(temp_dir):
             for item in os.listdir(temp_dir):
@@ -45,28 +50,28 @@ def clean_linux_temp():
                     try:
                         if os.path.isfile(item_path) or os.path.islink(item_path):
                             os.remove(item_path)
-                            print(f"Removed file: {item_path}")
+                            logging.info(f"Removed file: {item_path}")
                         elif os.path.isdir(item_path):
                             shutil.rmtree(item_path)
-                            print(f"Removed directory: {item_path}")
+                            logging.info(f"Removed directory: {item_path}")
                     except Exception as e:
-                        print(f"Could not remove {item_path}: {e}")
+                        logging.info(f"Could not remove {item_path}: {e}")
         else:
-            print(f"Temporary directory not found: {temp_dir}")
+            logging.info(f"Temporary directory not found: {temp_dir}")
 
 def clean_recycle_bin():
     """Attempts to clean the recycle bin (platform-specific)."""
     if platform.system() == "Windows":
-        print("To empty the Recycle Bin on Windows, you typically need to do it manually or use a third-party tool.")
-        print("This script does not directly empty the Recycle Bin due to OS-level complexities.")
+        logging.info("To empty the Recycle Bin on Windows, you typically need to do it manually or use a third-party tool.")
+        logging.info("This script does not directly empty the Recycle Bin due to OS-level complexities.")
     elif platform.system() == "Linux":
-        print("On Linux, 'Recycle Bin' functionality is often managed by desktop environments (e.g., ~/.local/share/Trash).")
-        print("This script does not directly empty the Linux trash due to varying implementations.")
+        logging.info("On Linux, 'Recycle Bin' functionality is often managed by desktop environments (e.g., ~/.local/share/Trash).")
+        logging.info("This script does not directly empty the Linux trash due to varying implementations.")
     else:
-        print(f"Recycle Bin cleaning not supported for {platform.system()} automatically by this script.")
+        logging.info(f"Recycle Bin cleaning not supported for {platform.system()} automatically by this script.")
 
 def main():
-    print("Starting system cleanup...")
+    logging.info("Starting system cleanup...")
     
     os_name = platform.system()
     if os_name == "Windows":
@@ -74,10 +79,10 @@ def main():
     elif os_name == "Linux":
         clean_linux_temp()
     else:
-        print(f"Operating system {os_name} not explicitly supported for temp file cleaning.")
+        logging.info(f"Operating system {os_name} not explicitly supported for temp file cleaning.")
 
     clean_recycle_bin()
-    print("System cleanup complete.")
+    logging.info("System cleanup complete.")
 
 if __name__ == "__main__":
     main()
